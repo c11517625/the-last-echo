@@ -212,7 +212,7 @@ function renderEndChoices(){const hasSample=has('ECHO 意識樣本')||has('破�
 ['B','永恆｜接受集體意識','接受父親的計畫，讓所有人融合為永恆的共同意識。',true,'eternal'],
 ['C','重生｜改寫核心','需要三項材料：核心重寫技術、穩定器核心（或臨時穩定器核心）、ECHO 意識樣本。材料進度 '+(3-missing3.length)+'/3。'+(req3?'\n材料齊全，可以保留每個人的個體意識。':'\n尚缺：'+missing3.join('、')+'。請查看右側特殊結局準備面板。'),req3,'rewrite'],
 ['D','最後的回聲｜喚回父親','需要：父親記憶資料、父親私人紀錄、ECHO 意識樣本。可透過支線 m3、事件 08／16／18 取得資料；不強制接受隱藏父親回憶。'+(req4?'':'\n尚缺：'+missing4.join('、')),req4,'echo']];
-opts.forEach(o=>{const b=document.createElement('button');b.className='choice';b.disabled=!o[3];b.innerHTML='<b>'+o[0]+'</b>'+o[1]+'<span>'+o[2]+(o[3]?'':'\n（條件尚未達成，可先查看支線任務）')+'</span>';b.onclick=()=>endGame(o[4]);$('choices').appendChild(b)});
+opts.forEach(o=>{const b=document.createElement('button');b.className='choice';b.disabled=!o[3];b.innerHTML='<b>'+o[0]+'</b>'+o[1]+'<span>'+o[2]+(o[3]?'':'\n（條件尚未達成，可先查看支線任務）')+'</span><span class="alert-impact">結局選擇｜警覺度不再變動</span>';b.onclick=()=>endGame(o[4]);$('choices').appendChild(b)});
 const tip=document.createElement('div');tip.className='note';tip.textContent='若特殊結局尚未解鎖，先查看「支線／額外任務」取得缺少的關鍵資料，再回到此處。';$('choices').appendChild(tip)}
 function endGame(type){const endings={
 destroy:['終結','你啟動核心終止程序。巨大的光芒吞沒研究設施，回聲體逐漸停止活動，終末現象終於不再擴散。父親的聲音在最後一刻恢復清晰。「這次，換我送你回家。」核心熄滅，父親也隨之消失。人類失去了修復過去的機會，卻重新得到選擇未來的自由。'],
