@@ -12,7 +12,7 @@
 
 .core-art{background-repeat:no-repeat;background-size:400% 200%;background-position:0% 0%;}
 
-.scene.ending-scene{background-color:#0b1722;background-image:url('game-art.svg');background-repeat:no-repeat;background-size:400% 200%;}
+.scene.ending-scene{background-color:#0b1722;background-image:url('game-art.svg?v=20261201-2');background-repeat:no-repeat;background-size:400% 200%;}
 </style>
 </head>
 <body>
@@ -182,7 +182,7 @@ function render(){if(!S)return;const ev=events[S.stage];$('infectionNum').textCo
 if(S.ending){showEnding();return;}
 const sceneFiles=['scene-city.svg','scene-lab.svg','scene-memory.svg','scene-lab.svg','scene-memory.svg','scene-echo.svg','scene-lab.svg','scene-lab.svg','scene-core-room.svg','scene-core-room.svg'];
 const sceneAlts=['被終末現象吞噬的城市','廢棄研究站','童年研究所的記憶室','地下核心封存室','意識記錄資料庫','特殊回聲體現身','政府封鎖設施','永恆計劃實驗區','原始 ECHO 核心室','原始 ECHO 核心室'];
-$('scene').classList.remove('ending-scene');$('scene').style.backgroundImage='';$('sceneImage').style.display='block';$('sceneImage').src=sceneFiles[Math.min(S.stage,sceneFiles.length-1)]||'scene-city.svg';$('sceneImage').alt=sceneAlts[Math.min(S.stage,sceneAlts.length-1)]||'廢棄城市場景';
+$('scene').classList.remove('ending-scene');$('scene').style.backgroundImage='';$('sceneImage').style.display='block';$('sceneImage').src=(sceneFiles[Math.min(S.stage,sceneFiles.length-1)]||'scene-city.svg')+'?v=20261201-2';$('sceneImage').alt=sceneAlts[Math.min(S.stage,sceneAlts.length-1)]||'廢棄城市場景';
 $('chapter').textContent=ev.chapter;$('eventTitle').textContent=ev.title;$('plotText').textContent=ev.plot;$('objectiveText').textContent=ev.objective;$('sceneCaption').textContent=ev.caption;$('story').textContent=ev.text;if(ev.quote){$('quote').textContent=ev.quote;$('quote').classList.remove('hidden')}else $('quote').classList.add('hidden');$('choices').innerHTML='';
 if(ev.final){renderFinal();}else ev.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='choice';const ok=(!c.requires||c.requires.every(has))&&(!c.requiresAny||c.requiresAny.some(has));const desc=ok?c.desc:(c.fallback?c.fallback.desc||c.desc+'（條件不足將採替代方案）':c.desc+'（條件不足，無法使用）');const delta=ok?(c.delta===undefined?1:c.delta):(c.fallback&&c.fallback.delta!==undefined?c.fallback.delta:c.delta||1);let hints=c.hint||'';if(c.add&&c.add.length)hints+=(hints?'\n':'')+'【關鍵物品】可能取得：'+c.add.join('、');if(c.corrupt)hints+=(hints?'\n':'')+'【風險提示】此選擇會加深 ECHO 影響。';b.innerHTML='<b>'+c.label+'</b>'+esc(c.text)+'<span>'+esc(desc)+'</span><span class="impact">感染度 '+(delta>0?'+'+delta:delta===0?'±0':delta)+'</span>'+(hints?'<span class="hint">'+esc(hints)+'</span>':'');b.onclick=()=>choose(i);$('choices').appendChild(b)});
 $('missionBtn').textContent='☰ 分支任務（點我查看／進入）'+(S.memoryAvailable&&!S.memoryResolved?'　● 父親回憶已解鎖':'');$('checkpointBtn')?.remove?.();
