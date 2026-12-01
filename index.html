@@ -56,7 +56,44 @@ const events=[
 {label:'C',text:'進入地下通道繞行',desc:'避開街道上的回聲體，但會消耗時間。',delta:0,add:['地下通道地圖'],flag:'取得地下通道地圖'},
 {label:'D',text:'追蹤灰霧中的人影',desc:'人影似乎知道核心的位置，但可能受到 ECHO 誘導。',delta:3,corrupt:true,flag:'受到ECHO影響',hint:'【高風險】【風險提示】可能受到 ECHO 影響，這會影響結局二。'}
 ]},
-{chapter:'第一章｜失落的訊號',title:'事件 02｜廢棄研究站',caption:'廢棄研究站｜地下實驗入口',plot:'訊號將你帶到一座被封鎖的研究站。這裡曾經是原始核心的測試地點，研究紀錄顯示核心事故後有一部分設備被緊急轉移。',text:'研究站大門已經鎖死，門旁留有研究員的識別終端。你必須找到進入方式，並確認核心容器是否仍在地下實驗區。',quote:'「未經授權者，禁止進入永恆計劃實驗區。」',objective:'進入研究站，找到並帶走核心容器。',choices:[
+},
+{chapter:'第一章｜失落的訊號',title:'事件 01-2｜街道上的求救訊號',caption:'封鎖區街道｜翻覆的救護車',plot:'你離開安全區後沒有立刻抵達研究站。街道上散落著撤離時留下的物資，通訊器裡除了父親的聲音，還混入一段斷斷續續的求救訊號。',text:'一輛救護車側翻在路口，車門內側留著抓痕。遠處的便利商店亮著微弱燈光，像是有人躲在裡面。你必須決定先確認求救訊號，還是繼續追蹤研究站座標。',quote:'「有人嗎……拜託，這裡還有人……」',objective:'確認街道求救訊號來源，並尋找安全前往研究站的路線。',choices:[
+{label:'A',text:'靠近救護車檢查車內',desc:'可能找到急救用品與撤離紀錄。',delta:1,add:['救護車撤離紀錄'],hint:'【情報線索】撤離紀錄可能指出研究站周圍的安全路線。'},
+{label:'B',text:'進入便利商店搜索',desc:'搜索食物與照明設備，但店內可能有人或回聲體。',delta:2,add:['備用照明棒']},
+{label:'C',text:'透過通訊器回應求救訊號',desc:'嘗試確認對方位置，也可能暴露自己的位置。',delta:1,flag:'回應街道求救訊號'},
+{label:'D',text:'忽略求救訊號，直接追蹤座標',desc:'節省時間，但會錯過街區裡的倖存者線索。',delta:0,flag:'跳過街區求救訊號'}
+]},
+{chapter:'第一章｜失落的訊號',title:'事件 01-3｜避難者的藏身處',caption:'地下停車場｜臨時避難點',plot:'求救訊號最後指向一座地下停車場。這裡曾是附近居民的臨時避難點，但入口已被重物堵住。',text:'你在入口聽見裡面有人敲擊金屬。聲音忽然停下，接著傳來一個孩子的哭聲。停車場深處同時有回聲體移動的摩擦聲。',quote:'「不要開門……外面那個東西會聽見。」',objective:'判斷停車場內是否有倖存者，並安全離開街區。',choices:[
+{label:'A',text:'移開障礙物救出倖存者',desc:'救援需要時間，但可能取得避難者提供的情報。',delta:2,add:['避難者口述座標'],hint:'【關鍵情報】避難者知道研究站的另一個入口。'},
+{label:'B',text:'先從通風口觀察內部',desc:'降低直接遭遇回聲體的風險。',delta:0,add:['停車場配置草圖']},
+{label:'C',text:'用照明棒引開回聲體',desc:'若有備用照明棒，能較安全地分散注意力。',delta:-1,requires:['備用照明棒'],add:['避難者口述座標'],fallback:{delta:2,desc:'沒有照明棒，只能製造聲響引開回聲體。'}},
+{label:'D',text:'不進入停車場，沿外圍繞行',desc:'保留體力，但放棄救援機會。',delta:1,flag:'放棄停車場救援'}
+]},
+{chapter:'第一章｜失落的訊號',title:'事件 01-4｜灰霧中的追逐',caption:'高架道路下方｜回聲體追擊',plot:'離開停車場後，灰霧突然向街道兩側聚集。幾個身影從車輛殘骸後方站起，動作不像活人，卻開始模仿你的步伐。',text:'通訊器再次響起。那個熟悉的聲音告訴你不要回頭，但你看見前方有一座維修控制箱，旁邊則有一條狹窄的排水通道。',quote:'「不要看它們的臉。它們會用你記得的人呼喚你。」',objective:'擺脫回聲體追擊，抵達研究站外圍。',choices:[
+{label:'A',text:'衝向維修控制箱啟動警示燈',desc:'可能讓回聲體轉向，但需要短暫停留。',delta:2,add:['維修區通行標記']},
+{label:'B',text:'躲進排水通道等待灰霧散去',desc:'路線狹窄，可能找到通往研究站的地下通道。',delta:1,add:['地下通道地圖']},
+{label:'C',text:'跟著通訊器中的聲音穿越街區',desc:'聲音似乎知道回聲體的行動規律，但你無法確認它的身分。',delta:2,corrupt:true,flag:'依循父親聲音脫離追擊'},
+{label:'D',text:'利用周圍車輛製造障礙',desc:'不直接接觸回聲體，但可能失去部分裝備。',delta:0,flag:'利用車輛脫離追擊'}
+]},
+{chapter:'第一章｜失落的訊號',title:'事件 01-5｜研究站外圍',caption:'廢棄研究站｜外圍警戒區',plot:'你終於抵達研究站外圍。入口周圍有被拖行的痕跡，警戒燈仍在運作，地面上散落著研究員撤離時留下的識別卡套。',text:'研究站的主門完全封死。側邊警衛亭似乎還有電力，地下維修入口則被鐵網遮住。你可以先調查周圍留下的紀錄，再決定如何進入。',quote:'「研究站全員撤離。未完成的核心轉移程序仍在進行。」',objective:'調查研究站外圍，選擇進入地下實驗區的方式。',choices:[
+{label:'A',text:'搜尋警衛亭的值勤紀錄',desc:'可能取得門禁資料與研究員名單。',delta:0,add:['研究站門禁紀錄']},
+{label:'B',text:'檢查側門的識別卡槽',desc:'若持有研究所通行卡，可確認卡片權限。',delta:-1,requires:['研究所通行卡'],add:['研究站門禁紀錄'],fallback:{delta:2,desc:'沒有通行卡，強行測試卡槽觸發警報。'}},
+{label:'C',text:'拆開地下維修入口鐵網',desc:'可能找到較安全的替代入口。',delta:1,add:['實驗區配置圖']},
+{label:'D',text:'使用通訊器呼叫研究站內部',desc:'或許有人仍留在設施裡，但訊號可能被其他存在接收。',delta:2,corrupt:true}
+]},
+{chapter:'第二章｜沉睡的研究所',title:'事件 02-2｜失聯研究員的辦公室',caption:'研究站辦公區｜散落的文件',plot:'進入研究站後，你沒有立刻找到通往地下封存室的路。辦公區的門半開著，桌面上堆滿撤離前來不及帶走的文件。',text:'一台終端反覆顯示同一份人員清單，其中一名研究員的名字被標記為「留守」。抽屜裡傳來規律的敲擊聲，像是有東西被鎖在裡面。',quote:'「若有人找到這份紀錄，請不要啟動原始核心。」',objective:'調查研究員辦公室，取得能協助深入研究站的資料。',choices:[
+{label:'A',text:'讀取終端上的人員清單',desc:'取得留守研究員資料，可能開啟額外探索。',delta:0,add:['失聯研究員名牌']},
+{label:'B',text:'破解桌上的加密終端',desc:'取得研究站系統密碼，但會留下登入紀錄。',delta:1,add:['研究站系統密碼']},
+{label:'C',text:'撬開上鎖的抽屜',desc:'可能找到研究員私人物品與封存室鑰匙。',delta:1,add:['封存室鑰匙']},
+{label:'D',text:'不碰文件，直接前往地下區域',desc:'避免停留，但會錯過有用的研究資料。',delta:1,flag:'跳過研究員辦公室'}
+]},
+{chapter:'第二章｜沉睡的研究所',title:'事件 02-3｜地下實驗區的異常',caption:'研究站地下層｜失控的實驗走廊',plot:'地下走廊的照明每隔幾秒就會熄滅。牆面上留著緊急封鎖的標記，監視器卻仍在拍攝走廊盡頭。',text:'你在監視器裡看見自己站在走廊另一端，畫面中的你比現在早了幾秒抬起頭。門後傳來金屬撞擊聲，封存室的方向則亮起一盞綠色指示燈。',quote:'「影像延遲不是故障。那是另一個你正在靠近。」',objective:'穿過異常走廊，確認核心封存室的安全狀態。',choices:[
+{label:'A',text:'沿監視器畫面指示前進',desc:'可能避開危險區域，但必須相信異常影像。',delta:2,flag:'相信異常監視影像'},
+{label:'B',text:'切斷走廊監視器電源',desc:'避免受到影像干擾，卻會失去路線提示。',delta:-1,flag:'切斷監視器'},
+{label:'C',text:'使用研究站系統密碼開啟安全門',desc:'持有系統密碼可直接解除封鎖。',delta:0,requires:['研究站系統密碼'],add:['封存室安全紀錄'],fallback:{delta:2,desc:'缺少密碼，安全門反向鎖死並觸發警報。'}},
+{label:'D',text:'跟隨走廊盡頭的綠色燈號',desc:'最快抵達封存室，但可能忽略其他線索。',delta:1,flag:'跟隨封存室燈號'}
+]},
+{chapter:'第一章｜失落的訊號',corePart:'核心容器',title:'事件 02｜廢棄研究站',caption:'廢棄研究站｜地下實驗入口',plot:'訊號將你帶到一座被封鎖的研究站。這裡曾經是原始核心的測試地點，研究紀錄顯示核心事故後有一部分設備被緊急轉移。',text:'研究站大門已經鎖死，門旁留有研究員的識別終端。你必須找到進入方式，並確認核心容器是否仍在地下實驗區。',quote:'「未經授權者，禁止進入永恆計劃實驗區。」',objective:'進入研究站，找到並帶走核心容器。',choices:[
 {label:'A',text:'使用研究所通行卡開門',desc:'若持有通行卡，可以安靜通過。',delta:-1,requires:['研究所通行卡'],add:['研究站門禁紀錄'],hint:'【關鍵物品已確認】使用研究所通行卡可避免強行破門的感染風險。',flag:'使用通行卡',fallback:{delta:2,flag:'強行破門',desc:'沒有通行卡，只能強行破門，感染度提高。'}},
 {label:'B',text:'破解識別終端',desc:'需要時間解開舊系統，成功可取得研究資料。',delta:1,add:['研究站系統密碼'],flag:'破解研究站'},
 {label:'C',text:'從通風井進入地下區域',desc:'路線狹窄且充滿殘留氣體。',delta:2,add:['實驗區配置圖'],flag:'通風井進入'},
@@ -68,7 +105,7 @@ const events=[
 {label:'C',text:'播放桌上的舊錄音',desc:'錄音裡傳來父親與研究員的對話。',delta:2,add:['研究團隊錄音'],flag:'播放研究團隊錄音'},
 {label:'D',text:'不再停留，直接前往封存室',desc:'避免記憶干擾，但會錯過部分童年線索。',delta:1,flag:'跳過童年線索'}
 ]},
-{chapter:'第二章｜沉睡的研究所',title:'事件 04｜核心容器',caption:'地下封存室｜原始核心的外殼',plot:'封存室裡只剩一個巨大的金屬容器。研究資料顯示，原始 ECHO 核心在事故中分裂，容器是保存其他模組的主體。',text:'容器被固定在實驗台上，周圍的防護裝置仍在運作。你必須決定如何將它安全帶走。',quote:'「核心容器確認。其他模組位置不明。」',objective:'回收第一個主線零件：核心容器。',choices:[
+{chapter:'第二章｜沉睡的研究所',corePart:'意識記錄模組',title:'事件 04｜核心容器',caption:'地下封存室｜原始核心的外殼',plot:'封存室裡只剩一個巨大的金屬容器。研究資料顯示，原始 ECHO 核心在事故中分裂，容器是保存其他模組的主體。',text:'容器被固定在實驗台上，周圍的防護裝置仍在運作。你必須決定如何將它安全帶走。',quote:'「核心容器確認。其他模組位置不明。」',objective:'回收第一個主線零件：核心容器。',choices:[
 {label:'A',text:'使用封存室鑰匙解除固定裝置',desc:'持有鑰匙可安全拆卸。',delta:-1,requires:['封存室鑰匙'],flag:'安全拆卸容器',fallback:{delta:2,flag:'暴力拆卸容器',desc:'缺少鑰匙，只能冒險拆卸。'}},
 {label:'B',text:'依照研究站系統密碼解除鎖定',desc:'需要研究站系統密碼。',delta:0,requires:['研究站系統密碼'],add:['核心容器校準資料'],flag:'密碼解除容器',fallback:{delta:2,flag:'系統鎖定失敗',desc:'缺少密碼，系統發出警報。'}},
 {label:'C',text:'切斷整座封存室電源',desc:'直接取走容器，但部分資料會永久損毀。',delta:1,flag:'切斷封存室電源'},
@@ -80,7 +117,7 @@ const events=[
 {label:'C',text:'使用隔離程式清除異常訊號',desc:'較安全，但部分記憶資料可能消失。',delta:-1,flag:'清除異常訊號'},
 {label:'D',text:'直接接觸資料庫的意識投影',desc:'可能取得更多資料，也可能受到 ECHO 侵蝕。',delta:3,corrupt:true,add:['破碎意識片段'],flag:'接觸意識投影',hint:'【高風險】【風險提示】可能受到 ECHO 影響。'}
 ]},
-{chapter:'第三章｜熟悉的聲音',title:'事件 06｜特殊回聲體',caption:'研究設施深處｜霧中的人影',plot:'資料庫深處出現一個與其他回聲體不同的存在。它沒有攻擊你，反而在你靠近時停下腳步，像是在確認你的模樣。',text:'對方的臉被陰影遮住，聲音卻異常熟悉。它說出你童年時才會使用的稱呼，並提醒你不要相信政府留下的紀錄。',quote:'「你長這麼大了……我差點認不出你。」',objective:'取得第三個主線零件：共鳴穩定器，並確認特殊回聲體的身分線索。',choices:[
+{chapter:'第三章｜熟悉的聲音',corePart:'共鳴穩定器',title:'事件 06｜特殊回聲體',caption:'研究設施深處｜霧中的人影',plot:'資料庫深處出現一個與其他回聲體不同的存在。它沒有攻擊你，反而在你靠近時停下腳步，像是在確認你的模樣。',text:'對方的臉被陰影遮住，聲音卻異常熟悉。它說出你童年時才會使用的稱呼，並提醒你不要相信政府留下的紀錄。',quote:'「你長這麼大了……我差點認不出你。」',objective:'取得第三個主線零件：共鳴穩定器，並確認特殊回聲體的身分線索。',choices:[
 {label:'A',text:'詢問對方究竟是誰',desc:'對方沒有回答，只指向共鳴實驗室。',delta:1,father:1,flag:'詢問特殊回聲體'},
 {label:'B',text:'相信對方並跟隨它',desc:'可能避開陷阱，但會建立更深的 ECHO 連結。',delta:2,corrupt:true,father:1,flag:'跟隨特殊回聲體'},
 {label:'C',text:'使用隔離裝置掃描對方',desc:'取得特殊回聲體的意識特徵。',delta:0,add:['特殊回聲體掃描資料'],flag:'掃描特殊回聲體'},
@@ -92,7 +129,7 @@ const events=[
 {label:'C',text:'破解政府終端',desc:'需要研究站系統密碼或研究團隊錄音作為驗證線索。',delta:1,requiresAny:['研究站系統密碼','研究團隊錄音'],add:['政府設施初階權限'],flag:'破解政府終端',fallback:{delta:3,flag:'政府終端反制',desc:'缺少驗證資料，終端反制並啟動警報。'}},
 {label:'D',text:'接受 ECHO 提供的通道',desc:'它承諾讓你直接抵達核心資料庫。',delta:3,corrupt:true,flag:'接受ECHO通道',hint:'【高風險】【風險提示】加深 ECHO 影響，可能開啟結局二。'}
 ]},
-{chapter:'第四章｜永恆計劃',title:'事件 08｜永恆計劃的真相',caption:'永恆計劃核心實驗室｜封存紀錄',plot:'政府資料揭露，父親一直試圖讓已經死亡的兒子重新獲得生命。政府高層則想奪取這項技術，將意識保存擴大成控制全人類的工具。',text:'事故紀錄顯示，政府人員闖入時，父親正準備啟動原始核心。雙方干擾造成核心失控，父親失去肉體，成為特殊回聲體。',quote:'「他從來沒有想過統治世界。他只想救回自己的孩子。」',objective:'取得第四個主線零件：啟動控制模組，並查明父親的命運。',choices:[
+{chapter:'第四章｜永恆計劃',corePart:'啟動控制模組',title:'事件 08｜永恆計劃的真相',caption:'永恆計劃核心實驗室｜封存紀錄',plot:'政府資料揭露，父親一直試圖讓已經死亡的兒子重新獲得生命。政府高層則想奪取這項技術，將意識保存擴大成控制全人類的工具。',text:'事故紀錄顯示，政府人員闖入時，父親正準備啟動原始核心。雙方干擾造成核心失控，父親失去肉體，成為特殊回聲體。',quote:'「他從來沒有想過統治世界。他只想救回自己的孩子。」',objective:'取得第四個主線零件：啟動控制模組，並查明父親的命運。',choices:[
 {label:'A',text:'下載完整事故紀錄',desc:'保存政府闖入與核心失控的證據。',delta:1,add:['政府事故紀錄'],flag:'下載事故紀錄'},
 {label:'B',text:'尋找父親的私人檔案',desc:'可能取得父親記憶的線索，但資料庫受到 ECHO 保護。',delta:2,add:['父親私人紀錄'],father:1,flag:'取得父親私人紀錄',hint:'【情報線索】父親私人紀錄可補足父親身分與事故真相。'},
 {label:'C',text:'摧毀政府的控制程式',desc:'阻止高層再次利用核心，但會失去部分技術資料。',delta:-1,flag:'摧毀政府控制程式'},
@@ -114,17 +151,17 @@ function addItem(item){if(item&&!has(item))S.items.push(item)}
 function removeItem(item){S.items=S.items.filter(x=>x!==item)}
 function record(s){S.history.push(s);if(S.history.length>45)S.history.shift()}
 function save(){localStorage.setItem(SAVE_KEY,JSON.stringify(S));$('saveStatus').textContent='進度已儲存'}
-function load(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(!x||!Array.isArray(x.items)||!Number.isInteger(x.stage)||x.stage<0||x.stage>9)return false;const base=fresh();S=Object.assign(base,x);S.items=Array.isArray(x.items)?x.items:[];S.core=Array.isArray(x.core)?x.core:[];S.history=Array.isArray(x.history)?x.history:[];S.flags=x.flags&&typeof x.flags==='object'?x.flags:{};S.missions=Object.assign(base.missions,x.missions&&typeof x.missions==='object'?x.missions:{});S.infection=clamp(Number.isFinite(x.infection)?x.infection:0);S.fatherMemory=!!x.fatherMemory;S.memoryResolved=!!x.memoryResolved;S.memoryAvailable=!!x.memoryAvailable;S.rewriteTech=!!x.rewriteTech;S.corrupt=!!x.corrupt;return true}catch(e){return false}}
+function load(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(!x||!Array.isArray(x.items)||!Number.isInteger(x.stage)||x.stage<0||x.stage>=events.length)return false;const base=fresh();S=Object.assign(base,x);S.items=Array.isArray(x.items)?x.items:[];S.core=Array.isArray(x.core)?x.core:[];S.history=Array.isArray(x.history)?x.history:[];S.flags=x.flags&&typeof x.flags==='object'?x.flags:{};S.missions=Object.assign(base.missions,x.missions&&typeof x.missions==='object'?x.missions:{});S.infection=clamp(Number.isFinite(x.infection)?x.infection:0);S.fatherMemory=!!x.fatherMemory;S.memoryResolved=!!x.memoryResolved;S.memoryAvailable=!!x.memoryAvailable;S.rewriteTech=!!x.rewriteTech;S.corrupt=!!x.corrupt;return true}catch(e){return false}}
 function begin(){ $('startPanel').classList.add('hidden');$('game').classList.remove('hidden');render(); }
 function clamp(n){return Math.max(0,Math.min(20,n))}
 function unlockMemory(){if(S.infection>=15&&!S.memoryResolved){S.memoryAvailable=true;S.missions.memory=true;}}
 function applyChoice(c){const d=c.delta===undefined?1:c.delta;S.infection=clamp(S.infection+d);if(c.add)(Array.isArray(c.add)?c.add:[c.add]).forEach(addItem);if(c.remove)(Array.isArray(c.remove)?c.remove:[c.remove]).forEach(removeItem);if(c.flag)S.flags[c.flag]=true;if(c.corrupt)S.corrupt=true;if(c.father)S.flags.fatherClue=(S.flags.fatherClue||0)+c.father;unlockMemory();}
-function choose(i){const ev=events[S.stage],c=ev.choices[i];if(!c)return;let effect=c;let ok=true;if(c.requires)ok=c.requires.every(has);if(c.requiresAny)ok=c.requiresAny.some(has);if(!ok&&c.fallback)effect=Object.assign({},c.fallback);applyChoice(effect);let result=(ok?c.text:'條件不足，改採替代方案：'+c.text)+'。';if(effect.add)result+='\n取得：'+(Array.isArray(effect.add)?effect.add.join('、'):effect.add);if(effect.delta>0)result+='\n感染度 +'+effect.delta;else if(effect.delta<0)result+='\n感染度 '+effect.delta;S.lastResult=result;record(ev.title+'｜'+c.label+' '+c.text+(ok?'':'（替代方案）'));if([1,3,5,7].includes(S.stage)){const part=coreParts[[1,3,5,7].indexOf(S.stage)];if(!S.core.includes(part)){S.core.push(part);addItem(part);S.lastResult+='\n主線取得核心零件：'+part;}}S.stage=Math.min(9,S.stage+1);save();render();}
+function choose(i){const ev=events[S.stage],c=ev.choices[i];if(!c)return;let effect=c;let ok=true;if(c.requires)ok=c.requires.every(has);if(c.requiresAny)ok=c.requiresAny.some(has);if(!ok&&c.fallback)effect=Object.assign({},c.fallback);applyChoice(effect);let result=(ok?c.text:'條件不足，改採替代方案：'+c.text)+'。';if(effect.add)result+='\n取得：'+(Array.isArray(effect.add)?effect.add.join('、'):effect.add);if(effect.delta>0)result+='\n感染度 +'+effect.delta;else if(effect.delta<0)result+='\n感染度 '+effect.delta;S.lastResult=result;record(ev.title+'｜'+c.label+' '+c.text+(ok?'':'（替代方案）'));if(ev.corePart&&!S.core.includes(ev.corePart)){S.core.push(ev.corePart);addItem(ev.corePart);S.lastResult+='\n主線取得核心零件：'+ev.corePart;}S.stage=Math.min(events.length-1,S.stage+1);save();render();}
 function render(){if(!S)return;const ev=events[S.stage];$('infectionNum').textContent=S.infection+' / 20';$('infectionFill').style.width=(S.infection/20*100)+'%';$('infectionFill').className='fill'+(S.infection>=15?' high':S.infection>=10?' mid':'');$('infectionHint').textContent=S.infection>=15?'高度感染：父親的回憶已經出現，請點擊分支任務進入。':S.infection>=10?'感染加劇：幻覺與 ECHO 低語逐漸重疊。':S.infection>=5?'輕度侵蝕：你開始聽見不屬於自己的聲音。':'目前尚未受到明顯侵蝕。';$('inventory').innerHTML=S.items.length?S.items.map(x=>'<div class="item">'+esc(x)+'</div>').join(''):'<div class="empty">目前沒有物品</div>';$('coreList').innerHTML=coreParts.map(p=>'<div class="branch-line">'+(S.core.includes(p)?'✓ ':'○ ')+'<strong>'+p+'</strong></div>').join('');$('taskText').textContent='主線：尋找四個核心零件（'+S.core.length+'/4）。'+(S.memoryAvailable&&!S.memoryResolved?' 父親的回憶已解鎖。':'')+(S.rewriteTech?' 已取得重寫技術。':'');$('history').innerHTML=S.history.map(x=>'<li>'+esc(x)+'</li>').join('');$('result').classList.toggle('hidden',!S.lastResult);$('resultText').textContent=S.lastResult;
 if(S.ending){showEnding();return;}
 const sceneFiles=['scene-city.svg','scene-lab.svg','scene-memory.svg','scene-lab.svg','scene-memory.svg','scene-echo.svg','scene-lab.svg','scene-lab.svg','scene-core-room.svg','scene-core-room.svg'];
 const sceneAlts=['被終末現象吞噬的城市','廢棄研究站','童年研究所的記憶室','地下核心封存室','意識記錄資料庫','特殊回聲體現身','政府封鎖設施','永恆計劃實驗區','原始 ECHO 核心室','原始 ECHO 核心室'];
-$('sceneImage').src=sceneFiles[Math.min(S.stage,sceneFiles.length-1)];$('sceneImage').alt=sceneAlts[Math.min(S.stage,sceneAlts.length-1)];
+$('sceneImage').src=sceneFiles[Math.min(S.stage,sceneFiles.length-1)]||'scene-city.svg';$('sceneImage').alt=sceneAlts[Math.min(S.stage,sceneAlts.length-1)]||'廢棄城市場景';
 $('chapter').textContent=ev.chapter;$('eventTitle').textContent=ev.title;$('plotText').textContent=ev.plot;$('objectiveText').textContent=ev.objective;$('sceneCaption').textContent=ev.caption;$('story').textContent=ev.text;if(ev.quote){$('quote').textContent=ev.quote;$('quote').classList.remove('hidden')}else $('quote').classList.add('hidden');$('choices').innerHTML='';
 if(ev.final){renderFinal();}else ev.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='choice';const ok=(!c.requires||c.requires.every(has))&&(!c.requiresAny||c.requiresAny.some(has));const desc=ok?c.desc:(c.fallback?c.fallback.desc||c.desc+'（條件不足將採替代方案）':c.desc+'（條件不足，無法使用）');const delta=ok?(c.delta===undefined?1:c.delta):(c.fallback&&c.fallback.delta!==undefined?c.fallback.delta:c.delta||1);let hints=c.hint||'';if(c.add&&c.add.length)hints+=(hints?'\n':'')+'【關鍵物品】可能取得：'+c.add.join('、');if(c.corrupt)hints+=(hints?'\n':'')+'【風險提示】此選擇會加深 ECHO 影響。';b.innerHTML='<b>'+c.label+'</b>'+esc(c.text)+'<span>'+esc(desc)+'</span><span class="impact">感染度 '+(delta>0?'+'+delta:delta===0?'±0':delta)+'</span>'+(hints?'<span class="hint">'+esc(hints)+'</span>':'');b.onclick=()=>choose(i);$('choices').appendChild(b)});
 $('missionBtn').textContent='☰ 分支任務（點我查看／進入）'+(S.memoryAvailable&&!S.memoryResolved?'　● 父親回憶已解鎖':'');$('checkpointBtn')?.remove?.();
