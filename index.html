@@ -114,7 +114,7 @@ function addItem(item){if(item&&!has(item))S.items.push(item)}
 function removeItem(item){S.items=S.items.filter(x=>x!==item)}
 function record(s){S.history.push(s);if(S.history.length>45)S.history.shift()}
 function save(){localStorage.setItem(SAVE_KEY,JSON.stringify(S));$('saveStatus').textContent='進度已儲存'}
-function load(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(!x||!Array.isArray(x.items)||typeof x.stage!=='number')return false;S=x;return true}catch(e){return false}}
+function load(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));if(!x||!Array.isArray(x.items)||!Number.isInteger(x.stage)||x.stage<0||x.stage>9)return false;const base=fresh();S=Object.assign(base,x);S.items=Array.isArray(x.items)?x.items:[];S.core=Array.isArray(x.core)?x.core:[];S.history=Array.isArray(x.history)?x.history:[];S.flags=x.flags&&typeof x.flags==='object'?x.flags:{};S.missions=Object.assign(base.missions,x.missions&&typeof x.missions==='object'?x.missions:{});S.infection=clamp(Number.isFinite(x.infection)?x.infection:0);S.fatherMemory=!!x.fatherMemory;S.memoryResolved=!!x.memoryResolved;S.memoryAvailable=!!x.memoryAvailable;S.rewriteTech=!!x.rewriteTech;S.corrupt=!!x.corrupt;return true}catch(e){return false}}
 function begin(){ $('startPanel').classList.add('hidden');$('game').classList.remove('hidden');render(); }
 function clamp(n){return Math.max(0,Math.min(20,n))}
 function unlockMemory(){if(S.infection>=15&&!S.memoryResolved){S.memoryAvailable=true;S.missions.memory=true;}}
